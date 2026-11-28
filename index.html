@@ -6,129 +6,122 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ConCordmc Hosting</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#080b18;color:white;font-family:Arial,sans-serif}
-header{height:75px;background:#10152b;border-bottom:1px solid #292c50;display:flex;align-items:center;justify-content:space-between;padding:0 7%}
-.logo{font-size:25px;font-weight:bold;color:#a78bfa}
-header a{color:#ddd;text-decoration:none}
-.hero{text-align:center;padding:75px 15px;background:radial-gradient(circle at top,#39236c,#080b18 65%)}
-h1{font-size:48px;margin-bottom:15px}
-h1 span{color:#a78bfa}
-.hero p{color:#b5bdd5;margin-bottom:28px}
-button{background:linear-gradient(100deg,#6542ce,#9655ed);color:white;border:0;border-radius:8px;padding:13px 22px;font-weight:bold;cursor:pointer}
-button:hover{opacity:.85}
-.container{max-width:950px;margin:auto;padding:35px 18px}
-.panel{background:#11182e;border:1px solid #30345d;border-radius:14px;padding:25px;margin-bottom:25px}
-h2{font-size:23px;margin-bottom:20px}
-label{display:block;color:#c7cbe0;margin:15px 0 8px}
-input,select{width:100%;padding:13px;background:#090e20;color:white;border:1px solid #383d67;border-radius:7px;outline:none}
-input:focus,select:focus{border-color:#a78bfa}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.server{background:#171e37;border:1px solid #353b65;padding:18px;border-radius:10px;margin-top:15px}
-.status{color:#fbbf24;font-size:13px;margin-top:10px}
-.small{color:#929bb8;font-size:13px;line-height:1.7;margin-top:15px}
-#result{display:none}
-footer{text-align:center;color:#858da9;padding:30px;border-top:1px solid #252947}
-@media(max-width:600px){h1{font-size:36px}.grid{grid-template-columns:1fr}}
+*{box-sizing:border-box}
+body{margin:0;background:#080d20;color:white;font-family:Arial,sans-serif}
+header{padding:22px 7%;background:#111936;border-bottom:1px solid #333b68}
+header h2{margin:0;color:#a78bfa}
+main{max-width:1050px;margin:35px auto;padding:20px}
+.hero,.panel,.server{background:#111936;padding:24px;border:1px solid #303b68;border-radius:14px;margin-bottom:20px}
+h1{font-size:34px}
+p{color:#b7c2df}
+button{background:#7045dc;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer;margin:5px}
+button:hover{background:#916afa}
+input,select{width:100%;padding:12px;margin:8px 0 16px;background:#080d20;color:white;border:1px solid #46517b;border-radius:7px}
+.status{color:#fbbf24;font-weight:bold}
+.console{background:#050914;padding:15px;border-radius:8px;min-height:80px;color:#9ee6b0;white-space:pre-wrap}
+.small{font-size:13px;color:#9daacb}
 </style>
 </head>
 <body>
-
-<header>
- <div class="logo">ConCordmc</div>
- <a href="#create">Create Server</a>
-</header>
-
+<header><h2>✦ ConCordmc</h2><p>YOUR MINECRAFT HOSTING DASHBOARD</p></header>
+<main>
 <section class="hero">
- <h1>Your Server.<br><span>Your Rules.</span></h1>
- <p>Create your own Minecraft server with ConCordmc.</p>
- <a href="#create"><button>+ Create Server</button></a>
+<h1>Welcome to ConCordmc</h1>
+<p>Create and manage your Minecraft server dashboard.</p>
+<button onclick="document.getElementById('create').scrollIntoView()">Create Server</button>
 </section>
 
-<main class="container">
- <section class="panel" id="create">
-  <h2>Create Minecraft Server</h2>
+<section class="panel" id="create">
+<h2>Create a Server</h2>
+<label>Server Name</label>
+<input id="name" placeholder="My Minecraft Server">
+<label>RAM</label>
+<select id="ram">
+<option>2GB</option><option>4GB</option><option>8GB</option>
+<option>16GB</option><option>32GB</option>
+</select>
+<label>Software</label>
+<select id="software">
+<option>Paper 1.21.11</option>
+<option>Vanilla 1.21.11</option>
+<option>Spigot 1.21.11</option>
+</select>
+<button onclick="createServer()">Create Server</button>
+<p class="small">Demo only: this does not allocate real RAM or start Minecraft.</p>
+</section>
 
-  <form id="serverForm">
-   <label>Server Name</label>
-   <input id="serverName" placeholder="My Minecraft Server" maxlength="30" required>
+<h2>My Servers</h2>
+<div id="servers"></div>
 
-   <div class="grid">
-    <div>
-     <label>RAM</label>
-     <select id="ram">
-      <option value="2">2GB RAM</option>
-      <option value="4">4GB RAM</option>
-      <option value="8">8GB RAM</option>
-      <option value="16">16GB RAM</option>
-      <option value="32">32GB RAM</option>
-     </select>
-    </div>
-    <div>
-     <label>Software</label>
-     <select id="software">
-      <option>Paper 1.21.11</option>
-      <option>Vanilla 1.21.11</option>
-      <option>Spigot 1.21.11</option>
-     </select>
-    </div>
-   </div>
-
-   <label>Server Edition</label>
-   <select disabled>
-    <option>Java Edition</option>
-   </select>
-
-   <br><br>
-   <button type="submit">Create Server →</button>
-  </form>
-
-  <p class="small">Demo interface: server creation requires a connected hosting machine and backend.</p>
- </section>
-
- <section class="panel">
-  <h2>My Servers</h2>
-  <div id="empty">No servers created yet. Create your first server above!</div>
-  <div id="result"></div>
- </section>
+<section class="panel">
+<h2>Server Console</h2>
+<div class="console" id="console">Welcome to ConCordmc Demo Console.</div>
+<p class="small">Demo console — no real Minecraft commands are executed.</p>
+</section>
 </main>
-
-<footer>© 2026 ConCordmc Hosting</footer>
-
 <script>
-const form=document.getElementById('serverForm');
-form.addEventListener('submit',function(e){
- e.preventDefault();
+let servers=JSON.parse(localStorage.getItem("concordServers")||"[]");
 
- const name=document.getElementById('serverName').value.trim();
- const ram=document.getElementById('ram').value;
- const software=document.getElementById('software').value;
+function save(){
+ localStorage.setItem("concordServers",JSON.stringify(servers));
+ render();
+}
 
- if(!name)return;
+function createServer(){
+ const name=document.getElementById("name").value.trim();
+ if(!name){alert("Enter a server name!");return;}
+ servers.push({
+  id:Date.now(),name,
+  ram:document.getElementById("ram").value,
+  software:document.getElementById("software").value,
+  running:false
+ });
+ document.getElementById("name").value="";
+ save();
+ document.getElementById("console").textContent="Demo server created.";
+}
 
- const card=document.createElement('div');
- card.className='server';
+function toggleServer(id){
+ const s=servers.find(x=>x.id===id);
+ s.running=!s.running;
+ document.getElementById("console").textContent=
+ s.name+(s.running?" demo started.":" demo stopped.");
+ save();
+}
 
- const title=document.createElement('h3');
- title.textContent=name;
+function removeServer(id){
+ servers=servers.filter(x=>x.id!==id);
+ document.getElementById("console").textContent="Demo server removed.";
+ save();
+}
 
- const details=document.createElement('p');
- details.className='small';
- details.textContent=ram+'GB RAM • '+software+' • Java Edition';
-
- const status=document.createElement('div');
- status.className='status';
- status.textContent='DEMO — NOT RUNNING';
-
- card.append(title,details,status);
-
- document.getElementById('result').appendChild(card);
- document.getElementById('result').style.display='block';
- document.getElementById('empty').style.display='none';
-
- form.reset();
-});
+function render(){
+ const area=document.getElementById("servers");
+ area.innerHTML="";
+ servers.forEach(s=>{
+  const card=document.createElement("section");
+  card.className="server";
+  const title=document.createElement("h3");
+  title.textContent=s.name;
+  const details=document.createElement("p");
+  details.textContent=s.ram+" RAM • "+s.software+" • Java Edition";
+  const status=document.createElement("p");
+  status.className="status";
+  status.textContent=s.running?"DEMO — STARTED (NOT ONLINE)":"DEMO — NOT RUNNING";
+  const start=document.createElement("button");
+  start.textContent=s.running?"Stop":"Start";
+  start.onclick=()=>toggleServer(s.id);
+  const remove=document.createElement("button");
+  remove.textContent="Delete";
+  remove.onclick=()=>removeServer(s.id);
+  const memory=document.createElement("p");
+  memory.className="small";
+  memory.textContent="Demo RAM setting: "+s.ram+" (not allocated)";
+  card.append(title,details,status,memory,start,remove);
+  area.appendChild(card);
+ });
+}
+render();
 </script>
-
 </body>
 </html>
