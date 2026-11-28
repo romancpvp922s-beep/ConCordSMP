@@ -1,67 +1,134 @@
 
-<div class="cards">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConCordmc Hosting</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080b18;color:white;font-family:Arial,sans-serif}
+header{height:75px;background:#10152b;border-bottom:1px solid #292c50;display:flex;align-items:center;justify-content:space-between;padding:0 7%}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+header a{color:#ddd;text-decoration:none}
+.hero{text-align:center;padding:75px 15px;background:radial-gradient(circle at top,#39236c,#080b18 65%)}
+h1{font-size:48px;margin-bottom:15px}
+h1 span{color:#a78bfa}
+.hero p{color:#b5bdd5;margin-bottom:28px}
+button{background:linear-gradient(100deg,#6542ce,#9655ed);color:white;border:0;border-radius:8px;padding:13px 22px;font-weight:bold;cursor:pointer}
+button:hover{opacity:.85}
+.container{max-width:950px;margin:auto;padding:35px 18px}
+.panel{background:#11182e;border:1px solid #30345d;border-radius:14px;padding:25px;margin-bottom:25px}
+h2{font-size:23px;margin-bottom:20px}
+label{display:block;color:#c7cbe0;margin:15px 0 8px}
+input,select{width:100%;padding:13px;background:#090e20;color:white;border:1px solid #383d67;border-radius:7px;outline:none}
+input:focus,select:focus{border-color:#a78bfa}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.server{background:#171e37;border:1px solid #353b65;padding:18px;border-radius:10px;margin-top:15px}
+.status{color:#fbbf24;font-size:13px;margin-top:10px}
+.small{color:#929bb8;font-size:13px;line-height:1.7;margin-top:15px}
+#result{display:none}
+footer{text-align:center;color:#858da9;padding:30px;border-top:1px solid #252947}
+@media(max-width:600px){h1{font-size:36px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
 
-<div class="card">
-<h3>Starter</h3>
-<div class="price">4GB RAM</div>
-<p>Java & Paper</p>
-<a class="btn" href="#contact">Order</a>
-</div>
+<header>
+ <div class="logo">ConCordmc</div>
+ <a href="#create">Create Server</a>
+</header>
 
-<div class="card">
-<h3>Basic</h3>
-<div class="price">6GB RAM</div>
-<p>Java & Paper</p>
-<a class="btn" href="#contact">Order</a>
-</div>
+<section class="hero">
+ <h1>Your Server.<br><span>Your Rules.</span></h1>
+ <p>Create your own Minecraft server with ConCordmc.</p>
+ <a href="#create"><button>+ Create Server</button></a>
+</section>
 
-<div class="card">
-<h3>Pro</h3>
-<div class="price">8GB RAM</div>
-<p>Java & Paper</p>
-<a class="btn" href="#contact">Order</a>
-</div>
+<main class="container">
+ <section class="panel" id="create">
+  <h2>Create Minecraft Server</h2>
 
-<div class="card">
-<h3>Advanced</h3>
-<div class="price">12GB RAM</div>
-<p>Java & Paper</p>
-<a class="btn" href="#contact">Order</a>
-</div>
+  <form id="serverForm">
+   <label>Server Name</label>
+   <input id="serverName" placeholder="My Minecraft Server" maxlength="30" required>
 
-<div class="card">
-<h3>Premium</h3>
-<div class="price">16GB RAM</div>
-<p>Java & Paper</p>
-<a class="btn" href="#contact">Order</a>
-</div>
+   <div class="grid">
+    <div>
+     <label>RAM</label>
+     <select id="ram">
+      <option value="2">2GB RAM</option>
+      <option value="4">4GB RAM</option>
+      <option value="8">8GB RAM</option>
+      <option value="16">16GB RAM</option>
+      <option value="32">32GB RAM</option>
+     </select>
+    </div>
+    <div>
+     <label>Software</label>
+     <select id="software">
+      <option>Paper 1.21.11</option>
+      <option>Vanilla 1.21.11</option>
+      <option>Spigot 1.21.11</option>
+     </select>
+    </div>
+   </div>
 
-<div class="card">
-<h3>Ultimate</h3>
-<div class="price">24GB RAM</div>
-<p>Java & Paper</p>
-<a class="btn" href="#contact">Order</a>
-</div>
+   <label>Server Edition</label>
+   <select disabled>
+    <option>Java Edition</option>
+   </select>
 
-<div class="card">
-<h3>Elite</h3>
-<div class="price">32GB RAM</div>
-<p>Java & Paper</p>
-<a class="btn" href="#contact">Order</a>
-</div>
+   <br><br>
+   <button type="submit">Create Server →</button>
+  </form>
 
-<div class="card">
-<h3>Enterprise</h3>
-<div class="price">64GB RAM</div>
-<p>Java & Paper</p>
-<a class="btn" href="#contact">Order</a>
-</div>
+  <p class="small">Demo interface: server creation requires a connected hosting machine and backend.</p>
+ </section>
 
-<div class="card">
-<h3>Ultra Enterprise</h3>
-<div class="price">124GB RAM</div>
-<p>Java & Paper</p>
-<a class="btn" href="#contact">Order</a>
-</div>
+ <section class="panel">
+  <h2>My Servers</h2>
+  <div id="empty">No servers created yet. Create your first server above!</div>
+  <div id="result"></div>
+ </section>
+</main>
 
-</div>
+<footer>© 2026 ConCordmc Hosting</footer>
+
+<script>
+const form=document.getElementById('serverForm');
+form.addEventListener('submit',function(e){
+ e.preventDefault();
+
+ const name=document.getElementById('serverName').value.trim();
+ const ram=document.getElementById('ram').value;
+ const software=document.getElementById('software').value;
+
+ if(!name)return;
+
+ const card=document.createElement('div');
+ card.className='server';
+
+ const title=document.createElement('h3');
+ title.textContent=name;
+
+ const details=document.createElement('p');
+ details.className='small';
+ details.textContent=ram+'GB RAM • '+software+' • Java Edition';
+
+ const status=document.createElement('div');
+ status.className='status';
+ status.textContent='DEMO — NOT RUNNING';
+
+ card.append(title,details,status);
+
+ document.getElementById('result').appendChild(card);
+ document.getElementById('result').style.display='block';
+ document.getElementById('empty').style.display='none';
+
+ form.reset();
+});
+</script>
+
+</body>
+</html>
